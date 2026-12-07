@@ -14,6 +14,28 @@
         <p><strong>我想學：</strong>英文聽力與會話，能的話閱讀與寫作也加強</p>
         <p><strong>5 週後我要做到：</strong>建立起自己的讀英文習慣、找到讀書方法，進而持續學習，希望多少能在這段時間把過往所缺乏的單字詞彙、常用片語、主要文法熟悉</p>
       </section>
+
+      <section aria-labelledby="practice-title">
+        <h2 id="practice-title">練習紀錄</h2>
+        <button id="complete-button" type="button">今天練習完成</button>
+        <ul id="practice-log" aria-live="polite"></ul>
+      </section>
     </main>
+
+    <script>
+      const completeButton = document.querySelector("#complete-button");
+      const practiceLog = document.querySelector("#practice-log");
+
+      completeButton.addEventListener("click", () => {
+        const today = new Date().toLocaleDateString("zh-TW", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+        const entry = document.createElement("li");
+        entry.textContent = `已完成練習：${today}`;
+        practiceLog.appendChild(entry);
+      });
+    </script>
   </body>
 </html>
