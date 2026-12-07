@@ -29,6 +29,11 @@
     .choice:hover, .choice:focus-visible { border-color: #356ae6; outline: 3px solid #356ae633; }
     .feedback { min-height: 28px; margin: 14px 0 0; font-weight: 700; }
     .tip { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e8edf5; color: #526078; line-height: 1.6; }
+    .progress { display: grid; gap: 12px; }
+    .progress-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .progress-number { color: #356ae6; font-size: 1.45rem; font-weight: 800; }
+    .bar { height: 10px; border-radius: 999px; background: #e8edf5; overflow: hidden; }
+    .bar > span { display: block; width: 0%; height: 100%; border-radius: inherit; background: #356ae6; transition: width .25s ease; }
   </style>
 </head>
 <body>
@@ -56,6 +61,14 @@
       <p class="feedback" id="feedback" role="status"></p>
       <p class="tip" id="tip">小提醒：<strong>on my way to work</strong> = 在我去上班的路上。</p>
     </section>
+    <section class="card progress" aria-label="今日進度">
+      <div class="progress-row">
+        <h2>今日進度</h2>
+        <span class="progress-number" id="progressText">0 / 1 題</span>
+      </div>
+      <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
+      <p class="hint" id="scoreText">答對 0 題・完成一題就會更新</p>
+    </section>
   </main>
   <script>
     const sentence = 'I usually listen to English on my way to work.';
@@ -63,6 +76,11 @@
     const revealButton = document.querySelector('#revealButton');
     const feedback = document.querySelector('#feedback');
     const tip = document.querySelector('#tip');
+    const progressText = document.querySelector('#progressText');
+    const progressBar = document.querySelector('#progressBar');
+    const scoreText = document.querySelector('#scoreText');
+    let answered = false;
+    let correctCount = 0;
 
     playButton.addEventListener('click', () => {
       if (!('speechSynthesis' in window)) {
@@ -85,6 +103,13 @@
     document.querySelectorAll('[data-answer]').forEach((choice) => {
       choice.addEventListener('click', () => {
         const correct = choice.dataset.answer === 'correct';
+        if (!answered) {
+          answered = true;
+          correctCount = correct ? 1 : 0;
+          progressText.textContent = '1 / 1 題';
+          progressBar.style.width = '100%';
+          scoreText.textContent = `答對 ${correctCount} 題・今天的核心練習完成`;
+        }
         feedback.textContent = correct ? '答對了！再跟讀一次，讓嘴巴記住句型。' : '再聽一次，找找看句子裡的 listen to English。';
         feedback.style.color = correct ? '#16805b' : '#b54708';
       });
