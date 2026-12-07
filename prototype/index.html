@@ -16,6 +16,19 @@
     .card + .card { margin-top: 16px; }
     h2 { margin: 0 0 10px; font-size: 1.2rem; }
     .hint { margin: 0; color: #526078; line-height: 1.7; }
+    .eyebrow { margin: 0 0 7px; color: #356ae6; font-weight: 700; font-size: .88rem; letter-spacing: .04em; }
+    .sentence { margin: 18px 0 6px; font-size: clamp(1.25rem, 5vw, 1.65rem); font-weight: 700; line-height: 1.4; }
+    .translation { color: #526078; margin: 0 0 18px; }
+    button { border: 0; border-radius: 12px; padding: 12px 16px; font: inherit; font-weight: 700; cursor: pointer; }
+    .primary { background: #356ae6; color: #fff; }
+    .secondary { background: #eaf0ff; color: #244da9; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .question { margin: 22px 0 10px; font-weight: 700; }
+    .choices { display: grid; gap: 9px; }
+    .choice { text-align: left; background: #f7f9fd; border: 1px solid #dce4f0; color: #172033; }
+    .choice:hover, .choice:focus-visible { border-color: #356ae6; outline: 3px solid #356ae633; }
+    .feedback { min-height: 28px; margin: 14px 0 0; font-weight: 700; }
+    .tip { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e8edf5; color: #526078; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -24,10 +37,58 @@
       <h1>通勤英文 5 週練習</h1>
       <p class="subtitle">每天一小段，讓耳朵和嘴巴一起熟悉英文。</p>
     </header>
-    <section class="card">
-      <h2>今天的練習</h2>
-      <p class="hint">準備好開始一段 1–2 分鐘的聽力與跟讀練習。</p>
+    <section class="card" aria-live="polite">
+      <p class="eyebrow">第 1 天・通勤 2 分鐘</p>
+      <h2>聽一遍，再跟著說</h2>
+      <p class="hint">先按播放聽句子，再大聲跟讀一次。沒有耳機時也可以小聲練習。</p>
+      <p class="sentence">I usually listen to English on my way to work.</p>
+      <p class="translation">我通常在上班路上聽英文。</p>
+      <div class="actions">
+        <button class="primary" id="playButton" type="button">🔊 播放句子</button>
+        <button class="secondary" id="revealButton" type="button">顯示中文提示</button>
+      </div>
+      <p class="question">聽完後選出句子的意思：</p>
+      <div class="choices">
+        <button class="choice" type="button" data-answer="wrong">我通常在家煮咖啡。</button>
+        <button class="choice" type="button" data-answer="correct">我通常在上班路上聽英文。</button>
+        <button class="choice" type="button" data-answer="wrong">我每週末都讀英文小說。</button>
+      </div>
+      <p class="feedback" id="feedback" role="status"></p>
+      <p class="tip" id="tip">小提醒：<strong>on my way to work</strong> = 在我去上班的路上。</p>
     </section>
   </main>
+  <script>
+    const sentence = 'I usually listen to English on my way to work.';
+    const playButton = document.querySelector('#playButton');
+    const revealButton = document.querySelector('#revealButton');
+    const feedback = document.querySelector('#feedback');
+    const tip = document.querySelector('#tip');
+
+    playButton.addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        feedback.textContent = '這個瀏覽器沒有聲音播放功能，請直接朗讀句子。';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.86;
+      window.speechSynthesis.speak(utterance);
+      feedback.textContent = '正在播放，請注意節奏並跟著說一次。';
+    });
+
+    revealButton.addEventListener('click', () => {
+      tip.hidden = !tip.hidden;
+      revealButton.textContent = tip.hidden ? '顯示中文提示' : '隱藏中文提示';
+    });
+
+    document.querySelectorAll('[data-answer]').forEach((choice) => {
+      choice.addEventListener('click', () => {
+        const correct = choice.dataset.answer === 'correct';
+        feedback.textContent = correct ? '答對了！再跟讀一次，讓嘴巴記住句型。' : '再聽一次，找找看句子裡的 listen to English。';
+        feedback.style.color = correct ? '#16805b' : '#b54708';
+      });
+    });
+  </script>
 </body>
 </html>
