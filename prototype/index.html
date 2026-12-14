@@ -336,6 +336,8 @@
         <div class="text-layout">
           <div class="script-box">
             <h3>英文學習版全文</h3>
+            <div class="review-actions"><button class="secondary" id="readFullTextButton" type="button">🔊 播放完整學習版</button></div>
+            <p class="transcript" id="textAudioStatus" role="status" aria-live="polite"></p>
             <p>Many cities are changing the way people travel. Local governments are trying to reduce pollution from cars and buses by investing in public transport, cycling routes and cleaner vehicles. Supporters say these changes can improve air quality and make streets safer.</p>
             <p>However, building new transport systems costs money and takes time. The results also depend on whether people choose to leave their cars at home. For many cities, the long-term goal is to make everyday travel cleaner, healthier and more sustainable.</p>
             <p class="translation">許多城市正在改變人們移動的方式。地方政府投資大眾運輸、自行車路線與更乾淨的交通工具，試圖減少汽車和公車造成的污染。支持者認為，這些改變能改善空氣品質，也讓街道更安全。</p>
@@ -508,6 +510,11 @@
     document.querySelector('#stopButton').addEventListener('click', () => {
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.querySelector('#audioStatus').textContent = '播放已停止。需要時可以再聽一次。';
+    });
+
+    document.querySelector('#readFullTextButton').addEventListener('click', () => {
+      speak(summary, 0.82);
+      document.querySelector('#textAudioStatus').textContent = '完整學習版播放中，建議跟著每一段複誦。';
     });
 
     document.querySelector('#modelButton').addEventListener('click', () => speak(targetSentence, 0.78));
