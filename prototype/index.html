@@ -128,6 +128,13 @@
     .script-box p { margin-bottom: 10px; line-height: 1.75; }
     .script-box p:last-child { margin-bottom: 0; }
     .text-layout { grid-template-columns: 1.15fr .85fr; }
+    .article-brief { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .article-sections { display: grid; gap: 10px; margin-top: 14px; }
+    .article-section { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcff; }
+    .article-section p { margin-bottom: 8px; line-height: 1.7; }
+    .article-section p:last-child { margin-bottom: 0; }
+    .article-label { margin-bottom: 6px !important; color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+    .article-note { margin: 14px 2px 0; color: var(--muted); font-size: .84rem; line-height: 1.65; }
     .source-note { margin-top: 15px; color: var(--muted); font-size: .83rem; line-height: 1.6; }
 
     .progress-card { display: grid; gap: 12px; }
@@ -206,8 +213,8 @@
           <div class="topic-meta"><strong>BBC 新聞主題</strong><span>Environment・A2+</span></div>
         </div>
         <div class="listen-hero">
-          <p class="eyebrow">Daily audio summary</p>
-          <p>Many cities are trying to reduce pollution from transport. They are investing in public transport, cycling routes and cleaner buses. The change may take time, but small choices can make daily travel more sustainable.</p>
+          <p class="eyebrow">Daily audio briefing・完整學習版</p>
+          <p>Many cities are changing the way people travel. Local governments are trying to reduce pollution from cars and buses by investing in public transport, cycling routes and cleaner vehicles. Supporters say these changes can improve air quality and make streets safer. However, building new transport systems costs money and takes time. The results also depend on whether people choose to leave their cars at home. For many cities, the long-term goal is to make everyday travel cleaner, healthier and more sustainable.</p>
           <div class="large-actions">
             <button class="primary" id="playButton" type="button">🔊 播放摘要</button>
             <button class="ghost" id="slowButton" type="button">🐢 慢速播放</button>
@@ -220,7 +227,7 @@
           <div class="routine-step"><b>2</b><h3>慢速補洞</h3><p>聽不清楚時按慢速，注意句子停頓。</p></div>
           <div class="routine-step"><b>3</b><h3>準備開口</h3><p>聽完後切到「說」，跟著示範句練習。</p></div>
         </div>
-        <a class="source-link" href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">回家閱讀 BBC 原文 ↗</a>
+        <a class="source-link" href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">回家查看 BBC 原文 ↗</a>
       </article>
     </section>
 
@@ -284,8 +291,8 @@
             </div>
             <div class="review-card">
               <h3>今天的摘要</h3>
-              <p>Many cities are trying to reduce pollution from transport. They are investing in public transport, cycling routes and cleaner buses.</p>
-              <p class="translation">許多城市正努力減少交通造成的污染，並投資大眾運輸、自行車路線和更乾淨的公車。</p>
+              <p>Many cities are changing the way people travel. Local governments are trying to reduce pollution from cars and buses by investing in public transport, cycling routes and cleaner vehicles.</p>
+              <p class="translation">許多城市正在改變人們移動的方式。地方政府投資大眾運輸、自行車路線與更乾淨的交通工具，試圖減少汽車和公車造成的污染。</p>
             </div>
           </div>
           <div>
@@ -323,9 +330,11 @@
         </div>
         <div class="text-layout">
           <div class="script-box">
-            <h3>英文摘要</h3>
-            <p>Many cities are trying to reduce pollution from transport. They are investing in public transport, cycling routes and cleaner buses. The change may take time, but small choices can make daily travel more sustainable.</p>
-            <p class="translation">許多城市正努力減少交通造成的污染。他們投資大眾運輸、自行車路線和更乾淨的公車。改變可能需要時間，但小小的選擇也能讓日常旅行更永續。</p>
+            <h3>英文學習版全文</h3>
+            <p>Many cities are changing the way people travel. Local governments are trying to reduce pollution from cars and buses by investing in public transport, cycling routes and cleaner vehicles. Supporters say these changes can improve air quality and make streets safer.</p>
+            <p>However, building new transport systems costs money and takes time. The results also depend on whether people choose to leave their cars at home. For many cities, the long-term goal is to make everyday travel cleaner, healthier and more sustainable.</p>
+            <p class="translation">許多城市正在改變人們移動的方式。地方政府投資大眾運輸、自行車路線與更乾淨的交通工具，試圖減少汽車和公車造成的污染。支持者認為，這些改變能改善空氣品質，也讓街道更安全。</p>
+            <p class="translation">不過，建設新的交通系統需要經費，也需要時間。成果也取決於人們是否願意把車留在家裡。對許多城市來說，長期目標是讓日常移動更乾淨、更健康、更永續。</p>
           </div>
           <div>
             <h3>3 句重點句</h3>
@@ -335,6 +344,35 @@
               <div class="sentence-row"><div><span class="number-label">Sentence 3</span><p>Small choices can make daily travel more sustainable.</p><p class="translation">小小的選擇能讓日常旅行更永續。</p></div><button class="play-word" type="button" data-speak="Small choices can make daily travel more sustainable." aria-label="播放句子三">🔊</button></div>
             </div>
           </div>
+        </div>
+        <div class="article-brief">
+          <div class="section-heading">
+            <div><p class="eyebrow">Full context・前後文</p><h3>完整新聞理解版：從發生什麼到接下來會怎樣</h3></div>
+            <p class="muted">建議回家閱讀，通勤時聽每段摘要</p>
+          </div>
+          <div class="article-sections">
+            <article class="article-section">
+              <p class="article-label">1・What is happening?</p>
+              <p>Cities are changing transport because traffic creates pollution. Their plans include better public transport, safer cycling routes and vehicles that use less fuel or produce fewer emissions.</p>
+              <p class="translation">城市正在改變交通方式，因為交通會造成污染。計畫包括改善大眾運輸、打造更安全的自行車路線，以及使用較少燃料或排放較少的交通工具。</p>
+            </article>
+            <article class="article-section">
+              <p class="article-label">2・Why does it matter?</p>
+              <p>Cleaner transport can improve the air people breathe and make streets safer. It can also give people more choices, so travelling to work or school does not always mean driving a car.</p>
+              <p class="translation">更乾淨的交通能改善人們呼吸的空氣，也能讓街道更安全。它也能增加選擇，讓上班或上學不一定只能開車。</p>
+            </article>
+            <article class="article-section">
+              <p class="article-label">3・What is difficult?</p>
+              <p>New roads, train lines and bus networks require public money and careful planning. People may also need time to change familiar habits, especially when public transport is not yet convenient.</p>
+              <p class="translation">新的道路、鐵路和公車網絡需要公共經費與仔細規劃。人們也需要時間改變習慣，尤其是在大眾運輸還不夠方便的地方。</p>
+            </article>
+            <article class="article-section">
+              <p class="article-label">4・What happens next?</p>
+              <p>City leaders will need to measure whether these projects reduce pollution and help people travel more easily. The change will probably be gradual, but daily choices by residents can support the larger plan.</p>
+              <p class="translation">城市領導者需要衡量這些計畫是否減少污染，也是否讓人們更容易移動。改變可能會逐步發生，但居民每天的選擇也能支持更大的計畫。</p>
+            </article>
+          </div>
+          <p class="article-note">這裡是為你的程度整理的英文學習版與分段改寫，不是把 BBC 原文逐字複製進網站；完整原文請從上方 BBC 連結閱讀。正式接上每日新聞後，每天會替換標題、原文網址、分段摘要與學習單字。</p>
         </div>
         <p class="source-note">這個 Prototype 先用示範卡呈現整理方式，BBC 原文入口放在「聽」模式；之後可接每日新聞來源，再由學習卡自動整理適合你的內容。</p>
       </article>
@@ -376,7 +414,7 @@
   </main>
 
   <script>
-    const summary = 'Many cities are trying to reduce pollution from transport. They are investing in public transport, cycling routes and cleaner buses. The change may take time, but small choices can make daily travel more sustainable.';
+    const summary = 'Many cities are changing the way people travel. Local governments are trying to reduce pollution from cars and buses by investing in public transport, cycling routes and cleaner vehicles. Supporters say these changes can improve air quality and make streets safer. However, building new transport systems costs money and takes time. The results also depend on whether people choose to leave their cars at home. For many cities, the long-term goal is to make everyday travel cleaner, healthier and more sustainable.';
     const targetSentence = 'Many cities are trying to reduce pollution.';
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const todayKey = getLocalDateKey();
