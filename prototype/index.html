@@ -102,6 +102,8 @@
 
     .section-heading { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
     .section-heading .muted { margin-bottom: 0; font-size: .88rem; }
+    .start-row { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .start-row .muted { margin: 0; }
     .review-layout { grid-template-columns: 1.1fr .9fr; }
     .review-card + .review-card { margin-top: 11px; }
     .review-card p { margin-bottom: 7px; line-height: 1.7; }
@@ -192,7 +194,10 @@
           <p class="eyebrow">Choose your mode</p>
           <h2 id="mode-title">今天要用哪一種方式學？</h2>
         </div>
-        <p class="muted">預設從「聽」開始</p>
+      </div>
+      <div class="start-row">
+        <p class="muted">第一次使用直接從聽力開始，完成後再切換到說與複習。</p>
+        <button class="primary" id="startSessionButton" type="button">▶ 開始今日練習</button>
       </div>
       <nav class="mode-nav" aria-label="學習模式">
         <button class="mode-tab" type="button" data-mode="listen" aria-selected="true"><strong>🎧 聽 Listening</strong><span>先抓新聞大意</span></button>
@@ -491,6 +496,11 @@
         document.querySelectorAll('[data-mode]').forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
         document.querySelectorAll('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== mode; });
       });
+    });
+
+    document.querySelector('#startSessionButton').addEventListener('click', () => {
+      document.querySelector('[data-mode="listen"]').click();
+      document.querySelector('[data-panel="listen"]').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     document.querySelector('#playButton').addEventListener('click', () => speak(summary, 0.86));
