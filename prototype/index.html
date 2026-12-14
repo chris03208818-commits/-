@@ -3,117 +3,415 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>通勤英文 5 週練習</title>
+  <meta name="description" content="用每日 BBC 新聞主題，練習英文聽力、跟讀與單字。">
+  <title>通勤英文｜每日新聞聽力</title>
   <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ink: #172033;
+      --muted: #61708a;
+      --line: #dce4f0;
+      --surface: #ffffff;
+      --canvas: #f4f7fb;
+      --blue: #356ae6;
+      --blue-dark: #244da9;
+      --blue-soft: #eaf0ff;
+      --green: #16805b;
+      --green-soft: #e9f7f1;
+      --orange: #b54708;
+      --orange-soft: #fff4e8;
+      --shadow: 0 14px 36px #2a477d12;
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f4f7fb; color: #172033; }
-    .app { width: min(720px, 100%); margin: 0 auto; padding: 28px 18px 48px; }
-    header { margin-bottom: 22px; }
-    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 7vw, 2.7rem); line-height: 1.1; }
-    .subtitle { margin: 0; color: #526078; font-size: 1rem; }
-    .card { background: #fff; border: 1px solid #dce4f0; border-radius: 18px; padding: 22px; box-shadow: 0 8px 24px #2a477d12; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--blue-dark); }
+    .app { width: min(920px, 100%); margin: 0 auto; padding: 28px 18px 56px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 24px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 10px; max-width: 620px; font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.08; letter-spacing: -.04em; }
+    h2 { margin-bottom: 10px; font-size: 1.3rem; }
+    h3 { margin-bottom: 7px; font-size: 1.04rem; }
+    .subtitle, .hint, .muted { color: var(--muted); line-height: 1.7; }
+    .subtitle { max-width: 620px; margin-bottom: 0; font-size: 1.05rem; }
+    .eyebrow { margin-bottom: 8px; color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .header-note { min-width: 150px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+    .header-note strong { display: block; margin-top: 3px; color: var(--blue-dark); font-size: 1.7rem; }
+    .header-note span { color: var(--muted); font-size: .85rem; }
+    .card { padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
     .card + .card { margin-top: 16px; }
-    h2 { margin: 0 0 10px; font-size: 1.2rem; }
-    .hint { margin: 0; color: #526078; line-height: 1.7; }
-    .eyebrow { margin: 0 0 7px; color: #356ae6; font-weight: 700; font-size: .88rem; letter-spacing: .04em; }
-    .sentence { margin: 18px 0 6px; font-size: clamp(1.25rem, 5vw, 1.65rem); font-weight: 700; line-height: 1.4; }
-    .translation { color: #526078; margin: 0 0 18px; }
-    button { border: 0; border-radius: 12px; padding: 12px 16px; font: inherit; font-weight: 700; cursor: pointer; }
-    .primary { background: #356ae6; color: #fff; }
-    .secondary { background: #eaf0ff; color: #244da9; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .question { margin: 22px 0 10px; font-weight: 700; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .plan-step { min-height: 126px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #fbfcff; }
+    .step-number { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-bottom: 12px; border-radius: 50%; background: var(--blue-soft); color: var(--blue-dark); font-weight: 800; }
+    .plan-step p { margin-bottom: 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .news-card { overflow: hidden; }
+    .news-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .news-head h2 { max-width: 670px; margin-bottom: 8px; font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.25; }
+    .news-head .hint { margin-bottom: 0; }
+    .source-link { flex: 0 0 auto; padding: 10px 12px; border: 1px solid #bfd0f8; border-radius: 10px; background: var(--blue-soft); font-size: .9rem; font-weight: 700; text-decoration: none; }
+    .listen-panel { display: grid; gap: 12px; margin: 18px 0; padding: 18px; border-radius: 16px; background: #172033; color: #fff; }
+    .listen-panel .eyebrow { margin-bottom: 0; color: #a8c0ff; }
+    .listen-panel p { margin-bottom: 0; color: #d8e2fb; line-height: 1.6; }
+    .actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    button { border: 0; border-radius: 11px; padding: 11px 14px; font-weight: 750; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+    button:hover { transform: translateY(-1px); }
+    button:focus-visible, a:focus-visible { outline: 3px solid #7da2ff; outline-offset: 2px; }
+    .primary { background: var(--blue); color: #fff; }
+    .primary:hover { background: #2c5bd0; }
+    .secondary { background: var(--blue-soft); color: var(--blue-dark); }
+    .ghost { border: 1px solid #526078; background: transparent; color: #fff; }
+    .small-button { padding: 8px 10px; font-size: .86rem; }
+    .status { min-height: 24px; margin: 0; color: #a8c0ff !important; font-size: .9rem; }
+    .content-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 16px; }
+    .section-heading { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+    .section-heading .muted { margin-bottom: 0; font-size: .88rem; }
+    .script-box { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcff; }
+    .script-box p { margin-bottom: 9px; line-height: 1.75; }
+    .script-box p:last-child { margin-bottom: 0; }
+    .translation { color: var(--muted); font-size: .92rem; }
+    .hidden-content { display: none; }
+    .sentence-list, .vocab-list { display: grid; gap: 10px; margin-top: 14px; }
+    .sentence-row, .vocab-row { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 13px 14px; border: 1px solid var(--line); border-radius: 13px; }
+    .sentence-row p, .vocab-row p { margin-bottom: 4px; line-height: 1.55; }
+    .sentence-row .translation, .vocab-row .translation { margin-bottom: 0; }
+    .number-label { display: block; margin-bottom: 3px; color: var(--blue); font-size: .75rem; font-weight: 800; }
+    .play-word { flex: 0 0 auto; background: var(--blue-soft); color: var(--blue-dark); }
+    .vocab-word { color: var(--blue-dark); font-weight: 800; }
+    .quiz { margin-top: 16px; }
+    .question { margin: 16px 0 10px; font-weight: 800; line-height: 1.5; }
     .choices { display: grid; gap: 9px; }
-    .choice { text-align: left; background: #f7f9fd; border: 1px solid #dce4f0; color: #172033; }
-    .choice:hover, .choice:focus-visible { border-color: #356ae6; outline: 3px solid #356ae633; }
-    .feedback { min-height: 28px; margin: 14px 0 0; font-weight: 700; }
-    .tip { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e8edf5; color: #526078; line-height: 1.6; }
-    .progress { display: grid; gap: 12px; }
+    .choice { width: 100%; border: 1px solid var(--line); background: #fbfcff; color: var(--ink); text-align: left; }
+    .choice:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice.correct { border-color: #8ad2b6; background: var(--green-soft); color: #116044; }
+    .choice.wrong { border-color: #f0b985; background: var(--orange-soft); color: #8b3b07; }
+    .feedback { min-height: 28px; margin: 12px 0 0; font-weight: 750; }
+    .progress-card { display: grid; gap: 12px; }
     .progress-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-    .progress-number { color: #356ae6; font-size: 1.45rem; font-weight: 800; }
-    .bar { height: 10px; border-radius: 999px; background: #e8edf5; overflow: hidden; }
-    .bar > span { display: block; width: 0%; height: 100%; border-radius: inherit; background: #356ae6; transition: width .25s ease; }
+    .progress-number { color: var(--blue); font-size: 1.45rem; font-weight: 850; }
+    .bar { height: 10px; overflow: hidden; border-radius: 999px; background: #e8edf5; }
+    .bar > span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--blue); transition: width .25s ease; }
+    .checklist { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .checklist li { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+    .checklist li::before { content: "○"; color: var(--blue); font-size: 1.35rem; line-height: 1; }
+    .checklist li.done { color: var(--green); text-decoration: line-through; }
+    .checklist li.done::before { content: "✓"; font-weight: 900; }
+    .week-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+    .week-item { padding: 11px 8px; border: 1px solid var(--line); border-radius: 12px; text-align: center; }
+    .week-item strong { display: block; margin-bottom: 5px; color: var(--blue-dark); font-size: .83rem; }
+    .week-item span { color: var(--muted); font-size: .76rem; line-height: 1.35; }
+    .footer-note { margin: 18px 2px 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+
+    @media (max-width: 720px) {
+      header, .news-head { display: block; }
+      .header-note { display: inline-block; margin-top: 18px; }
+      .source-link { display: inline-block; margin-top: 14px; }
+      .plan-grid, .content-grid { grid-template-columns: 1fr; }
+      .week-strip { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
   <main class="app">
     <header>
-      <h1>通勤英文 5 週練習</h1>
-      <p class="subtitle">每天一小段，讓耳朵和嘴巴一起熟悉英文。</p>
+      <div>
+        <p class="eyebrow">通勤英文・5 週學習計畫</p>
+        <h1>每天聽一篇，慢慢聽懂世界。</h1>
+        <p class="subtitle">把通勤的一小段時間，變成英文輸入。先聽懂大意，再用句子和單字把新聞留在腦中。</p>
+      </div>
+      <div class="header-note" aria-label="目前學習天數">
+        <span>目前進度</span>
+        <strong>Day 1</strong>
+        <span>每天約 15 分鐘</span>
+      </div>
     </header>
-    <section class="card" aria-live="polite">
-      <p class="eyebrow">第 1 天・通勤 2 分鐘</p>
-      <h2>聽一遍，再跟著說</h2>
-      <p class="hint">先按播放聽句子，再大聲跟讀一次。沒有耳機時也可以小聲練習。</p>
-      <p class="sentence">I usually listen to English on my way to work.</p>
-      <p class="translation">我通常在上班路上聽英文。</p>
-      <div class="actions">
-        <button class="primary" id="playButton" type="button">🔊 播放句子</button>
-        <button class="secondary" id="revealButton" type="button">顯示中文提示</button>
+
+    <section class="card" aria-labelledby="plan-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">今天照這個順序</p>
+          <h2 id="plan-title">不用再花時間找教材</h2>
+        </div>
+        <p class="muted">適合目前約 TOEIC 450 的起點</p>
       </div>
-      <p class="question">聽完後選出句子的意思：</p>
-      <div class="choices">
-        <button class="choice" type="button" data-answer="wrong">我通常在家煮咖啡。</button>
-        <button class="choice" type="button" data-answer="correct">我通常在上班路上聽英文。</button>
-        <button class="choice" type="button" data-answer="wrong">我每週末都讀英文小說。</button>
+      <div class="plan-grid">
+        <article class="plan-step">
+          <span class="step-number">1</span>
+          <h3>盲聽 2 次</h3>
+          <p>先只聽英文摘要，抓人物、事件和關鍵動詞。</p>
+        </article>
+        <article class="plan-step">
+          <span class="step-number">2</span>
+          <h3>看稿跟讀</h3>
+          <p>打開摘要和 3 句重點句，逐句聽、逐句說。</p>
+        </article>
+        <article class="plan-step">
+          <span class="step-number">3</span>
+          <h3>小測驗收尾</h3>
+          <p>用單字和理解題確認今天真的聽懂，而不是只聽過。</p>
+        </article>
       </div>
-      <p class="feedback" id="feedback" role="status"></p>
-      <p class="tip" id="tip">小提醒：<strong>on my way to work</strong> = 在我去上班的路上。</p>
     </section>
-    <section class="card progress" aria-label="今日進度">
+
+    <section class="card news-card" aria-labelledby="news-title">
+      <div class="news-head">
+        <div>
+          <p class="eyebrow">今日 BBC 新聞主題・示範卡</p>
+          <h2 id="news-title">Cities are looking for cleaner ways to travel</h2>
+          <p class="hint" id="news-context">今天從城市交通開始，練習描述「減少污染、投資公共運輸」這類常見新聞內容。</p>
+        </div>
+        <a class="source-link" href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer">閱讀 BBC 原文 ↗</a>
+      </div>
+
+      <div class="listen-panel">
+        <p class="eyebrow">Listening 先聽再看</p>
+        <p>第一遍不要急著看文字；先猜今天的新聞在談什麼。聽不清楚時，再按慢速播放。</p>
+        <div class="actions">
+          <button class="primary" id="playButton" type="button">🔊 播放英文摘要</button>
+          <button class="ghost" id="slowButton" type="button">🐢 慢速播放</button>
+          <button class="ghost" id="stopButton" type="button">停止</button>
+        </div>
+        <p class="status" id="audioStatus" role="status" aria-live="polite">建議先盲聽一次，再打開英文摘要。</p>
+      </div>
+
+      <div class="content-grid">
+        <article>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">第二遍・英文摘要</p>
+              <h3>聽完再打開文字</h3>
+            </div>
+            <button class="secondary small-button" id="revealButton" type="button" aria-expanded="false">顯示英文摘要</button>
+          </div>
+          <div class="script-box hidden-content" id="scriptBox">
+            <p id="summaryText">Many cities are trying to reduce pollution from transport. They are investing in public transport, cycling routes and cleaner buses. The change may take time, but small choices can make daily travel more sustainable.</p>
+            <p class="translation" id="summaryTranslation">許多城市正努力減少交通造成的污染。他們投資大眾運輸、自行車路線和更乾淨的公車。改變可能需要時間，但小小的選擇也能讓日常旅行更永續。</p>
+          </div>
+        </article>
+
+        <article>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">第三遍・跟讀</p>
+              <h3>3 句今天要帶走的英文</h3>
+            </div>
+          </div>
+          <div class="sentence-list">
+            <div class="sentence-row">
+              <div>
+                <span class="number-label">Sentence 1</span>
+                <p>Many cities are trying to reduce pollution.</p>
+                <p class="translation">許多城市正努力減少污染。</p>
+              </div>
+              <button class="play-word" type="button" data-speak="Many cities are trying to reduce pollution." aria-label="播放句子一">🔊</button>
+            </div>
+            <div class="sentence-row">
+              <div>
+                <span class="number-label">Sentence 2</span>
+                <p>They are investing in public transport.</p>
+                <p class="translation">他們正在投資大眾運輸。</p>
+              </div>
+              <button class="play-word" type="button" data-speak="They are investing in public transport." aria-label="播放句子二">🔊</button>
+            </div>
+            <div class="sentence-row">
+              <div>
+                <span class="number-label">Sentence 3</span>
+                <p>Small choices can make daily travel more sustainable.</p>
+                <p class="translation">小小的選擇能讓日常旅行更永續。</p>
+              </div>
+              <button class="play-word" type="button" data-speak="Small choices can make daily travel more sustainable." aria-label="播放句子三">🔊</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="card" aria-labelledby="vocab-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Vocabulary</p>
+            <h2 id="vocab-title">今天只記 3 個就好</h2>
+          </div>
+          <p class="muted">先會用，再慢慢增加</p>
+        </div>
+        <div class="vocab-list">
+          <div class="vocab-row">
+            <div><p class="vocab-word">reduce</p><p class="translation">減少；降低</p></div>
+            <button class="play-word" type="button" data-speak="reduce" aria-label="播放 reduce">🔊</button>
+          </div>
+          <div class="vocab-row">
+            <div><p class="vocab-word">invest in</p><p class="translation">投資於；投入資源在</p></div>
+            <button class="play-word" type="button" data-speak="invest in" aria-label="播放 invest in">🔊</button>
+          </div>
+          <div class="vocab-row">
+            <div><p class="vocab-word">sustainable</p><p class="translation">永續的；能長久維持的</p></div>
+            <button class="play-word" type="button" data-speak="sustainable" aria-label="播放 sustainable">🔊</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="quiz-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Check your understanding</p>
+            <h2 id="quiz-title">聽懂了嗎？</h2>
+          </div>
+        </div>
+        <div class="quiz">
+          <p class="question">What are cities investing in?</p>
+          <div class="choices" id="choices">
+            <button class="choice" type="button" data-answer="wrong">More shopping centres</button>
+            <button class="choice" type="button" data-answer="correct">Public transport and cycling routes</button>
+            <button class="choice" type="button" data-answer="wrong">Longer working hours</button>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <section class="card progress-card" aria-labelledby="progress-title">
       <div class="progress-row">
-        <h2>今日進度</h2>
-        <span class="progress-number" id="progressText">0 / 1 題</span>
+        <div>
+          <p class="eyebrow">今日打卡</p>
+          <h2 id="progress-title">把一次聽力，變成一個習慣</h2>
+        </div>
+        <span class="progress-number" id="progressText">0 / 3</span>
       </div>
       <div class="bar" aria-hidden="true"><span id="progressBar"></span></div>
-      <p class="hint" id="scoreText">答對 0 題・完成一題就會更新</p>
+      <ul class="checklist" id="checklist">
+        <li data-task="listen">完成英文摘要聽力</li>
+        <li data-task="script">看完摘要並跟讀 3 句</li>
+        <li data-task="quiz">完成理解題</li>
+      </ul>
+      <p class="hint" id="scoreText">完成 3 個小步驟，就是今天的英文輸入。</p>
+    </section>
+
+    <section class="card" aria-labelledby="weeks-title">
+      <p class="eyebrow">5 週安排</p>
+      <h2 id="weeks-title">先養成節奏，再增加難度</h2>
+      <div class="week-strip">
+        <div class="week-item"><strong>第 1 週</strong><span>短摘要<br>抓大意</span></div>
+        <div class="week-item"><strong>第 2 週</strong><span>新聞句型<br>跟讀</span></div>
+        <div class="week-item"><strong>第 3 週</strong><span>增加單字<br>做筆記</span></div>
+        <div class="week-item"><strong>第 4 週</strong><span>聽不同<br>口音</span></div>
+        <div class="week-item"><strong>第 5 週</strong><span>用英文<br>說摘要</span></div>
+      </div>
+      <p class="footer-note">這個 Prototype 先用示範卡呈現每日流程；BBC 原文入口已保留。之後可把每日選題接上 BBC RSS 或資料庫，再由學習卡自動更新。</p>
     </section>
   </main>
+
   <script>
-    const sentence = 'I usually listen to English on my way to work.';
+    function getLocalDateKey() {
+      const now = new Date();
+      return [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+        .map((part) => String(part).padStart(2, '0'))
+        .join('-');
+    }
+
+    const todayKey = getLocalDateKey();
+    const storageKey = `commute-english-progress-${todayKey}`;
     const playButton = document.querySelector('#playButton');
+    const slowButton = document.querySelector('#slowButton');
+    const stopButton = document.querySelector('#stopButton');
+    const audioStatus = document.querySelector('#audioStatus');
     const revealButton = document.querySelector('#revealButton');
+    const scriptBox = document.querySelector('#scriptBox');
     const feedback = document.querySelector('#feedback');
-    const tip = document.querySelector('#tip');
     const progressText = document.querySelector('#progressText');
     const progressBar = document.querySelector('#progressBar');
     const scoreText = document.querySelector('#scoreText');
-    let answered = false;
-    let correctCount = 0;
+    const taskItems = new Map([...document.querySelectorAll('[data-task]')].map((item) => [item.dataset.task, item]));
+    const defaultProgress = { listen: false, script: false, quiz: false };
+    let progress = loadProgress();
 
-    playButton.addEventListener('click', () => {
+    function loadProgress() {
+      try {
+        return { ...defaultProgress, ...JSON.parse(localStorage.getItem(storageKey) || '{}') };
+      } catch {
+        return { ...defaultProgress };
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(storageKey, JSON.stringify(progress));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = Object.values(progress).filter(Boolean).length;
+      progressText.textContent = `${done} / 3`;
+      progressBar.style.width = `${(done / 3) * 100}%`;
+      taskItems.forEach((item, key) => item.classList.toggle('done', progress[key]));
+      scoreText.textContent = done === 3
+        ? '今天完成了！明天再用一篇短新聞，讓耳朵保持熟悉。'
+        : `完成 ${done} 個小步驟，就是今天的英文輸入。`;
+    }
+
+    function speak(text, rate = 0.86) {
       if (!('speechSynthesis' in window)) {
-        feedback.textContent = '這個瀏覽器沒有聲音播放功能，請直接朗讀句子。';
+        audioStatus.textContent = '這個瀏覽器沒有聲音播放功能，請直接朗讀文字。';
         return;
       }
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(sentence);
+      const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
-      utterance.rate = 0.86;
+      utterance.rate = rate;
       window.speechSynthesis.speak(utterance);
-      feedback.textContent = '正在播放，請注意節奏並跟著說一次。';
+      audioStatus.textContent = rate < 0.8 ? '慢速播放中，請注意句子的停頓。' : '播放中，聽完後試著跟著說一次。';
+      progress.listen = true;
+      saveProgress();
+    }
+
+    playButton.addEventListener('click', () => {
+      speak(document.querySelector('#summaryText').textContent, 0.86);
+    });
+
+    slowButton.addEventListener('click', () => {
+      speak(document.querySelector('#summaryText').textContent, 0.66);
+    });
+
+    stopButton.addEventListener('click', () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      audioStatus.textContent = '播放已停止。需要時可以再聽一次。';
     });
 
     revealButton.addEventListener('click', () => {
-      tip.hidden = !tip.hidden;
-      revealButton.textContent = tip.hidden ? '顯示中文提示' : '隱藏中文提示';
+      const willShow = scriptBox.classList.contains('hidden-content');
+      scriptBox.classList.toggle('hidden-content', !willShow);
+      revealButton.textContent = willShow ? '隱藏英文摘要' : '顯示英文摘要';
+      revealButton.setAttribute('aria-expanded', String(willShow));
+      if (willShow) {
+        progress.script = true;
+        saveProgress();
+      }
+    });
+
+    document.querySelectorAll('[data-speak]').forEach((button) => {
+      button.addEventListener('click', () => speak(button.dataset.speak, 0.78));
     });
 
     document.querySelectorAll('[data-answer]').forEach((choice) => {
       choice.addEventListener('click', () => {
         const correct = choice.dataset.answer === 'correct';
-        if (!answered) {
-          answered = true;
-          correctCount = correct ? 1 : 0;
-          progressText.textContent = '1 / 1 題';
-          progressBar.style.width = '100%';
-          scoreText.textContent = `答對 ${correctCount} 題・今天的核心練習完成`;
-        }
-        feedback.textContent = correct ? '答對了！再跟讀一次，讓嘴巴記住句型。' : '再聽一次，找找看句子裡的 listen to English。';
-        feedback.style.color = correct ? '#16805b' : '#b54708';
+        document.querySelectorAll('[data-answer]').forEach((item) => {
+          item.disabled = true;
+          if (item.dataset.answer === 'correct') item.classList.add('correct');
+        });
+        if (!correct) choice.classList.add('wrong');
+        progress.quiz = correct;
+        saveProgress();
+        feedback.textContent = correct
+          ? '答對了！你抓到新聞的核心資訊。'
+          : '再聽一次摘要，找找看 investing in 後面接了什麼。';
+        feedback.style.color = correct ? 'var(--green)' : 'var(--orange)';
       });
     });
+
+    updateProgress();
   </script>
 </body>
 </html>
